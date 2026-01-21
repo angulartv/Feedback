@@ -19,9 +19,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         const buffer = Buffer.from(data, 'base64');
         const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
         await fs.mkdir(uploadsDir, { recursive: true });
-        const filename = `${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+        const filename = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
         const filepath = path.join(uploadsDir, filename);
-        await fs.writeFile(filepath, buffer);
+        await fs.writeFile(filepath, buffer as unknown as Uint8Array);
         imagePath = `/uploads/${filename}`;
       }
     } catch (err) {
