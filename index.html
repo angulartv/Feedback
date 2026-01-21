@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Feedback Hub</h1>
+  <div class="header-right">
+    <span class="mode">Modo público · Feedback anónimo</span>
+    <button id="admin-btn" class="btn small">Admin</button>
+  </div>
+</header>
+
+<div class="container">
+  <aside>
+    <h3>Proyectos</h3>
+    <ul id="projects-list"></ul>
+    <button id="add-project" class="btn secondary">Agregar proyecto (admin)</button>
+
+    <h3 style="margin-top:16px;">Modo</h3>
+    <ul>
+      <li class="muted">Feedback público</li>
+    </ul>
+    <p class="muted small">Los usuarios no necesitan cuenta. Solo dejan comentarios y capturas.</p>
+  </aside>
+
+  <main>
+    <div class="project-header">
+      <h2 id="project-title">Proyecto · Selecciona un proyecto</h2>
+      <div>
+        <label class="file-btn">
+          <input id="upload-image" type="file" accept="image/*" hidden>
+          <span class="btn">Subir captura</span>
+        </label>
+        <button id="export-json" class="btn secondary">Exportar JSON</button>
+      </div>
+    </div>
+
+    <div class="feedback-layout">
+      <div class="screen" id="screen-area">
+        <h3>Captura / Pantalla</h3>
+        <div id="screen-wrap" class="screen-placeholder">Sube o arrastra una captura aquí</div>
+      </div>
+
+      <div class="comments">
+        <h3>Comentarios</h3>
+        <div id="comments-list"></div>
+
+        <div class="comment-form">
+          <input id="name-input" placeholder="Nombre (opcional)" />
+          <textarea id="text-input" rows="3" placeholder="Escribe tu feedback…"></textarea>
+          <div class="row">
+            <select id="tag-select">
+              <option>General</option>
+              <option>UI</option>
+              <option>Bug</option>
+              <option>Performance</option>
+            </select>
+            <button id="send-btn" class="btn">Enviar feedback</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      Plataforma de feedback ultra simple: los testers entran por link, comentan sin login y pueden adjuntar observaciones visuales. El login solo existe para el administrador que crea proyectos.
+    </div>
+  </main>
+</div>
+
+<!-- Modal for adding comment on image -->
+<div id="pin-modal" class="modal hidden">
+  <div class="modal-content">
+    <h4>Añadir comentario en la captura</h4>
+    <p id="pin-coords" class="muted small"></p>
+    <input id="pin-name" placeholder="Nombre (opcional)" />
+    <textarea id="pin-text" rows="3" placeholder="Tu comentario..."></textarea>
+    <div class="row">
+      <select id="pin-tag">
+        <option>General</option>
+        <option>UI</option>
+        <option>Bug</option>
+        <option>Performance</option>
+      </select>
+      <button id="pin-save" class="btn">Guardar</button>
+      <button id="pin-cancel" class="btn secondary">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
