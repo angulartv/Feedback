@@ -3,12 +3,18 @@ import { prisma } from '../../lib/prisma'
 import { getTokenFromReq, verifyToken } from '../../lib/auth'
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method === 'GET') {
+  const method = req.method?.toUpperCase() || 'GET';
+
+  if (method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
+  if (method === 'GET') {
     const projects = await prisma.project.findMany({ include: { feedback: true } });
     return res.status(200).json(projects);
   }
 
-  if (req.method === 'POST') {
+  if (method === 'POST') {
     // require admin token
     const token = getTokenFromReq(req);
     const payload = verifyToken(token as string | undefined);
@@ -20,6 +26,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(201).json(project);
   }
 
-  res.setHeader('Allow', ['GET','POST']);
+  res.setHeader('Allow', ['GET', 'POST', 'OPTIONS']);
   res.status(405).end(`Method ${req.method} Not Allowed`);
 }
